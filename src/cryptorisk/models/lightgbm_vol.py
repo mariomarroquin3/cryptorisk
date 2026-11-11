@@ -13,8 +13,14 @@ boosting starts from the window's unconditional log-variance.
 
 Features are the same HAR-style frame as RF-QR (``random_forest._feature_frame``),
 so a difference between the two is the learner and the target, not the inputs.
-The tail comes from a unit-variance Student-t fitted to the in-sample
-standardized residuals, as in LSTM-Vol.
+The tail is a unit-variance Student-t.
+
+Boosting fits the training rows closely, so in-sample standardized residuals
+look thinner-tailed and smaller than real forecast errors: calibrating on them
+gave a 99% VaR breached on about 2.4% of days. The variance level and the
+Student-t degrees of freedom are therefore estimated from *out-of-fold*
+residuals (contiguous blocks inside the window, each predicted by a model that
+did not see it); the forecast itself comes from the fit on the whole window.
 
 Hyper-parameters are fixed in advance and deliberately small (shallow trees,
 slow learning rate, row/column subsampling): the window has about 500 noisy
@@ -50,19 +56,19 @@ class LightGbmVol:
         learning_rate: float = 0.03,
         num_leaves: int = 4,
         min_child_samples: int = 25,
+        cv_folds: int = 5,
         name: str | None = None,
     ):
         self.n_estimators = n_estimators
         self.learning_rate = learning_rate
         self.num_leaves = num_leaves
         self.min_child_samples = min_child_samples
+        self.cv_folds = cv_folds
         self.name = name or "LightGBM-Vol"
 
     def _fit(self, ctx: Context):
         """``(booster, feature_names, x_train, r_train, x_fcast, base)`` or ``None``
         when the window cannot support a fit."""
-        from lightgbm import LGBMRegressor
-
         r = ctx.returns
         n = r.size
         feats = _feature_frame(r, ctx.realized)
@@ -74,26 +80,41 @@ class LightGbmVol:
         r_train = r[mask]
         base = float(np.log(np.var(r_train) + 1e-18))
         try:
-            gbm = LGBMRegressor(
-                objective=_qlike_objective,
-                n_estimators=self.n_estimators,
-                learning_rate=self.learning_rate,
-                num_leaves=self.num_leaves,
-                min_child_samples=self.min_child_samples,
-                subsample=0.8,
-                subsample_freq=1,
-                colsample_bytree=0.8,
-                reg_lambda=1.0,
-                random_state=_SEED,
-                n_jobs=1,
-                deterministic=True,
-                force_row_wise=True,
-                verbose=-1,
-            )
-            gbm.fit(x_train, r_train**2, init_score=np.full(r_train.size, base))
+            gbm = self._boost(x_train, r_train, base)
         except (ValueError, FloatingPointError):
             return None
         return gbm, list(feats.columns), x_train, r_train, x_fcast, base
+
+    def _boost(self, x: np.ndarray, r: np.ndarray, base: float):
+        from lightgbm import LGBMRegressor
+
+        gbm = LGBMRegressor(
+            objective=_qlike_objective,
+            n_estimators=self.n_estimators,
+            learning_rate=self.learning_rate,
+            num_leaves=self.num_leaves,
+            min_child_samples=self.min_child_samples,
+            subsample=0.8,
+            subsample_freq=1,
+            colsample_bytree=0.8,
+            reg_lambda=1.0,
+            random_state=_SEED,
+            n_jobs=1,
+            deterministic=True,
+            force_row_wise=True,
+            verbose=-1,
+        )
+        gbm.fit(x, r**2, init_score=np.full(r.size, base))
+        return gbm
+
+    def _out_of_fold_var(self, x: np.ndarray, r: np.ndarray, base: float) -> np.ndarray:
+        """Variance for every training row from a model that did not see its block."""
+        h = np.empty(r.size)
+        for block in np.array_split(np.arange(r.size), self.cv_folds):
+            rest = np.ones(r.size, bool)
+            rest[block] = False
+            h[block] = np.exp(self._log_var(self._boost(x[rest], r[rest], base), x[block], base))
+        return h
 
     @staticmethod
     def _log_var(gbm, x: np.ndarray, base: float) -> np.ndarray:
@@ -105,14 +126,14 @@ class LightGbmVol:
         if fit is None:
             return EmpiricalDist(ctx.returns)
         gbm, _, x_train, r_train, x_fcast, base = fit
-        h_in = np.exp(self._log_var(gbm, x_train, base))
         h_next = float(np.exp(self._log_var(gbm, x_fcast.reshape(1, -1), base)[0]))
         if not np.isfinite(h_next) or h_next <= 0:
             return EmpiricalDist(ctx.returns)
-        z = r_train / np.sqrt(h_in)
+        try:
+            z = r_train / np.sqrt(self._out_of_fold_var(x_train, r_train, base))
+        except (ValueError, FloatingPointError):
+            return EmpiricalDist(ctx.returns)
         z = z[np.isfinite(z)]
-        # Boosting fits the training rows, so in-sample residuals are slightly too small.
-        # Rescale so the standardized residuals have unit variance on the window.
         scale2 = float(np.mean(z**2)) if z.size else 1.0
         if np.isfinite(scale2) and scale2 > 0:
             h_next *= scale2

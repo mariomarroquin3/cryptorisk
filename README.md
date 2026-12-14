@@ -6,8 +6,9 @@ and ranked with **statistical significance**.
 
 This is **v2** of the BTC risk project. v1 was a proof of concept (separate
 repo); its lessons are folded into [`docs/V2_PLAN.md`](docs/V2_PLAN.md) — the
-authoritative scope document — and the model docstrings. Operational detail for
-contributors is in [`CLAUDE.md`](CLAUDE.md).
+authoritative scope document — and the model docstrings. Day-to-day commands
+are in the [`Makefile`](Makefile) (`make help`) and every knob is in
+[`config/study.yaml`](config/study.yaml).
 
 ## Status
 
@@ -55,7 +56,7 @@ is not on the CoinMetrics community tier); its joint OOS starts later
 
 Each returns a one-step predictive distribution through a common interface
 (`Context` → `PredictiveDist`); a single model-agnostic engine runs the
-walk-forward. See `CLAUDE.md` for the interface and each model's quirks.
+walk-forward. See `src/cryptorisk/models/base.py` for the interface and `docs/model_cards/` for each model's quirks.
 
 ## Quickstart
 
@@ -147,7 +148,7 @@ terminal at `localhost:8501`:
 - **Capital & Decision** — the FRTB capital stack (point ES → model-risk
   add-on → estimation-risk add-on), position limits, perp hedge.
 - **Regimes** — MS-GARCH crisis probability vs. realized vol, labelled
-  in-sample vs. walk-forward per the caveat in `CLAUDE.md`.
+  in-sample vs. walk-forward per the identification caveat in `docs/results.md`.
 
 Everything is read-only over `data/results/` and the store, except the live
 "implied range" ticker, which re-fits the selected model in-session — clearly

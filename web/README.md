@@ -27,7 +27,10 @@ app/
   portfolio/page.tsx  4-asset basket ranking + live composition
   capital/page.tsx    FRTB capital stack, limits, estimation risk, hedge
   regimes/page.tsx    MS-GARCH crisis probability vs. realized vol
-components/           Nav, MetricCard, Badge, DataTable, Fz0BarChart, PriceChart
+  live/page.tsx       Live Record — the live walk-forward's track record
+  whatif/page.tsx     What-if — shock tomorrow's return, every model re-fitted
+  explain/page.tsx    Explainability — calibration, RF-QR / LSTM, VaR change, conformal
+components/           Nav, MetricCard, Badge, DataTable, Fz0BarChart, PriceChart, panels per page
 lib/
   api.ts              typed fetch client + response interfaces
   hooks.ts            SWR hooks (polling) built on api.ts

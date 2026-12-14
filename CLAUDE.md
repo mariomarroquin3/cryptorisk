@@ -6,7 +6,7 @@ findings live in `data/results/*_summary.md` — don't duplicate either here.
 
 ## What this is
 
-Comparative out-of-sample study of ~17 volatility / tail-risk models for crypto
+Comparative out-of-sample study of 20 volatility / tail-risk models for crypto
 (BTC + ETH), VaR & ES, ranked with statistical significance (Model Confidence
 Set). v1 (`cubo-btc-risk`, separate repo) was the proof of concept.
 

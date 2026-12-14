@@ -1,6 +1,6 @@
 """Regimes -- MS-GARCH crisis-probability signal vs. realized volatility.
 
-Per CLAUDE.md: the walk-forward regime probability barely correlates with
+Per docs/results.md: the walk-forward regime probability barely correlates with
 volatility (the 2-regime MS-GARCH doesn't identify in 500-obs windows).
 Only `prob_crisis_insample` (a full-sample fit) tracks it, and it is a
 high-vol-day detector, not a sustained-regime signal -- labelled as such here,

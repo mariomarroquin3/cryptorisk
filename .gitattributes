@@ -1,5 +1,5 @@
 # Normalize line endings to LF for everything text -- this Windows dev machine
-# has flipped the Makefile to CRLF before (breaks recipe tabs, see CLAUDE.md),
+# has flipped the Makefile to CRLF before (breaks recipe tabs),
 # and the same risk applies to any shell/YAML file. Binary artifacts (parquet,
 # duckdb, images) are left alone.
 * text=auto eol=lf

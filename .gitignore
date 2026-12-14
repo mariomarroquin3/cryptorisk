@@ -14,7 +14,7 @@ data/raw/
 # data/results/ IS versioned (unlike the rest of data/): the deployed API
 # ships from this snapshot alone (Render has no free persistent disk), and
 # it's small (~10MB). Re-run the pipeline + `export_price_history` and
-# commit the diff to refresh it; see CLAUDE.md.
+# commit the diff to refresh it; see the README's Deploy section.
 
 # R session files
 .RData
@@ -40,3 +40,6 @@ docs/*.fdb_latexmk
 docs/*.synctex.gz
 # local ops center jobs (logs + metadata)
 data/ops/
+
+# contributor/agent notes live on the developer's machine, not in the repo
+/CLAUDE.md

@@ -7,5 +7,5 @@ latest cached window to show a live, one-step-ahead price band next to a
 polled spot price -- clearly labelled as such, never mixed into the study's
 own (frozen, versioned) backtest numbers.
 
-Run with ``make dashboard`` (see CLAUDE.md).
+Run with ``make dashboard`` (see the README).
 """

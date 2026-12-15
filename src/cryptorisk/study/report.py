@@ -276,7 +276,13 @@ def all_figures(D: dict) -> dict[str, str]:
 def _mcs_line(g: pd.DataFrame) -> str:
     inside = g[g["in_mcs"]].sort_values("fz0_rank")["model"].tolist()
     best = g[g["is_best"]]["model"].iloc[0]
-    return f"**{best}** best; MCS ({len(inside)}/{len(g)}): {', '.join(inside)}"
+    line = f"**{best}** best; MCS ({len(inside)}/{len(g)}): {', '.join(inside)}"
+    if "in_mcs_range" in g.columns:
+        out = g[~g["in_mcs_range"]].sort_values("fz0_rank")["model"].tolist()
+        n_in = len(g) - len(out)
+        line += f". Range statistic ({n_in}/{len(g)})"
+        line += f", drops {', '.join(out)}" if out else ", drops none"
+    return line
 
 
 def _fig(figs: dict[str, str], key: str, caption: str) -> str:
@@ -422,7 +428,8 @@ def results_md(D: dict, figs: dict[str, str]) -> str:
         P(
             f"- The 90% Model Confidence Set is **wide** in every cell: over "
             f"~{int(fz0['n'].max()):,} out-of-sample days the test cannot separate "
-            f"the middle of the field."
+            f"the middle of the field. The set above uses the T_max statistic; the "
+            f"stricter range statistic removes a few more models (listed per cell)."
         )
     es = D["es"]
     if not es.empty:

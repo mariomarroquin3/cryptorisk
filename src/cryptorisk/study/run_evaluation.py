@@ -177,6 +177,14 @@ def evaluate_fz0_mcs(bt: pd.DataFrame, assets: list[str], mcs_cfg: dict, seed: i
             n_boot=mcs_cfg["n_boot"],
             seed=seed,
         )
+        mcs_r = model_confidence_set(
+            losses,
+            confidence=mcs_cfg["confidence"],
+            block_len=mcs_cfg["block_bootstrap_len"],
+            n_boot=mcs_cfg["n_boot"],
+            seed=seed,
+            statistic="range",
+        )
         order = sorted(models, key=means.__getitem__)
         for rank, m in enumerate(order, 1):
             if m == best:
@@ -199,6 +207,8 @@ def evaluate_fz0_mcs(bt: pd.DataFrame, assets: list[str], mcs_cfg: dict, seed: i
                     "dm_vs_best_p": dm_p,
                     "in_mcs": m in mcs.included,
                     "mcs_p": float(mcs.p_values.get(m, np.nan)),
+                    "in_mcs_range": m in mcs_r.included,
+                    "mcs_range_p": float(mcs_r.p_values.get(m, np.nan)),
                 }
             )
     return pd.DataFrame(rows)

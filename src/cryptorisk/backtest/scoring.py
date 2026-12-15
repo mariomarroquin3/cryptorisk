@@ -6,9 +6,11 @@
   (Patton, 2011); robust to a noisy proxy. Lower is better.
 * ``diebold_mariano`` — paired equal-predictive-ability test on a loss diff,
   Newey–West HAC variance + Harvey–Leybourne–Newbold small-sample correction.
-* ``model_confidence_set`` — Hansen, Lunde & Nason (2011), T_max variant with a
-  stationary block bootstrap. Returns the set of models that are not
-  significantly worse than the best, plus each model's MCS p-value.
+* ``model_confidence_set`` — Hansen, Lunde & Nason (2011) with a stationary
+  block bootstrap. ``statistic="max"`` is the T_max variant (default);
+  ``statistic="range"`` is the stricter T_R range variant. Returns the set of
+  models that are not significantly worse than the best, plus each model's
+  MCS p-value.
 """
 
 from __future__ import annotations
@@ -198,8 +200,16 @@ def model_confidence_set(
     block_len: int = 20,
     n_boot: int = 5000,
     seed: int | None = None,
+    statistic: str = "max",
 ) -> MCSResult:
-    """T_max MCS. ``losses``: model name -> per-obs loss array (same length)."""
+    """Model Confidence Set. ``losses``: model name -> per-obs loss array (same length).
+
+    ``statistic`` is ``"max"`` (T_max: each model against the set average) or
+    ``"range"`` (T_R: largest absolute pairwise t-statistic, which is stricter
+    and tends to eliminate more models).
+    """
+    if statistic not in ("max", "range"):
+        raise ValueError("statistic must be 'max' or 'range'")
     names = list(losses)
     L = np.vstack([np.asarray(losses[k], float) for k in names])  # (m, T)
     m, T = L.shape
@@ -216,14 +226,27 @@ def model_confidence_set(
 
     while len(alive) > 1:
         sub = L[alive]  # (k, T)
-        d = sub - sub.mean(axis=0)  # excess loss vs the set mean
-        dbar = d.mean(axis=1)  # (k,)
-        db = d[:, boot].mean(axis=2)  # (k, n_boot) bootstrapped means
-        v = np.maximum(db.var(axis=1, ddof=1), 1e-30)
-        t_stat = dbar / np.sqrt(v)
-        T_max = float(t_stat.max())
-        T_max_boot = ((db - dbar[:, None]) / np.sqrt(v)[:, None]).max(axis=0)
-        p = float((T_max_boot >= T_max).mean())
+        if statistic == "max":
+            d = sub - sub.mean(axis=0)  # excess loss vs the set mean
+            dbar = d.mean(axis=1)  # (k,)
+            db = d[:, boot].mean(axis=2)  # (k, n_boot) bootstrapped means
+            v = np.maximum(db.var(axis=1, ddof=1), 1e-30)
+            t_stat = dbar / np.sqrt(v)
+            T_obs = float(t_stat.max())
+            T_boot = ((db - dbar[:, None]) / np.sqrt(v)[:, None]).max(axis=0)
+        else:
+            dbar_i = sub.mean(axis=1)  # (k,)
+            db_i = sub[:, boot].mean(axis=2)  # (k, n_boot)
+            dbar = dbar_i[:, None] - dbar_i[None, :]  # (k, k) pairwise
+            dbp = db_i[:, None, :] - db_i[None, :, :]  # (k, k, n_boot)
+            v = np.maximum(dbp.var(axis=2, ddof=1), 1e-30)
+            sd = np.sqrt(v)
+            tij = dbar / sd
+            np.fill_diagonal(tij, 0.0)
+            T_obs = float(tij.max())  # antisymmetric: max == max |t_ij|
+            T_boot = (np.abs(dbp - dbar[:, :, None]) / sd[:, :, None]).max(axis=(0, 1))
+            t_stat = tij.max(axis=1)  # worst model: largest t_ij over j
+        p = float((T_boot >= T_obs).mean())
 
         p_running = max(p_running, p)
         if p_running >= alpha:  # equal predictive ability -> stop

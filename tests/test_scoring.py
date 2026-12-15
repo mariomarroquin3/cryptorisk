@@ -69,3 +69,33 @@ def test_mcs_equivalent_models_all_included():
     losses = {k: base + rng.normal(0, sd, base.size) for k in ("a", "b", "c")}
     res = model_confidence_set(losses, confidence=0.90, n_boot=1200, seed=2)
     assert set(res.included) == {"a", "b", "c"}
+
+
+def test_mcs_range_statistic_drops_the_worst_and_is_not_looser_than_max():
+    rng = np.random.default_rng(4)
+    T = 1500
+    base = rng.normal(1.0, 0.3, T) ** 2
+    losses = {
+        "best": base,
+        "mid": base + 0.15 + rng.normal(0, 0.02, T),
+        "worst": base + 0.6 + rng.normal(0, 0.02, T),
+    }
+    r = model_confidence_set(losses, n_boot=1500, seed=1, statistic="range")
+    m = model_confidence_set(losses, n_boot=1500, seed=1, statistic="max")
+    assert r.best == "best" and "best" in r.included
+    assert "worst" not in r.included
+    assert set(r.included) <= set(m.included)
+
+
+def test_mcs_range_equivalent_models_all_included():
+    rng = np.random.default_rng(5)
+    base = rng.normal(1.0, 0.3, 1200) ** 2
+    sd = 0.02 * base.std()
+    losses = {k: base + rng.normal(0, sd, base.size) for k in ("a", "b", "c")}
+    res = model_confidence_set(losses, n_boot=1200, seed=2, statistic="range")
+    assert set(res.included) == {"a", "b", "c"}
+
+
+def test_mcs_rejects_unknown_statistic():
+    with pytest.raises(ValueError):
+        model_confidence_set({"a": np.ones(50), "b": np.ones(50)}, statistic="min")

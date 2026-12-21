@@ -546,7 +546,8 @@ $s$ at age $a_s = t-1-s$ gets weight $w_s \propto \lambda^{a_s}$ with
 $\lambda = 2^{-1/H}$ ($H$ the half-life, $125$ days), normalised to
 $\sum_s w_s = 1$. The weighted quantile is the smallest $r_{(k)}$ with
 $\sum_{j\le k} w_{(j)} \ge \alpha$, and the ES is the corresponding weighted tail
-mean. The effective sample size $\big(\sum w_s\big)^2/\sum w_s^2 \approx H/\ln 2$
+mean. The effective sample size $\big(\sum w_s\big)^2/\sum w_s^2 \approx 2H/\ln 2$
+(about $360$ for $H=125$ on an infinite window, $\approx 320$ truncated to the $500$-day window)
 is much smaller than $w$, so AWHS reacts faster at the cost of a noisier tail.
 
 \intuition{``What has actually happened lately, ranked by severity.'' The window
@@ -742,14 +743,16 @@ likelihood.}
 
 \paragraph{Model.} Under $\Prob$,
 \begin{equation}
-  r_{t+1} = \Big(\mu - \tfrac12\sigma^2 - \lambda\bar k\Big)
+  r_{t+1} = \Big(\mu - \lambda\bar k\Big)
           + \sigma\,\varepsilon_{t+1}
           + \sum_{j=1}^{N_{t+1}} J_j,
   \qquad
   N_{t+1}\sim\text{Poisson}(\lambda),\quad J_j\stackrel{\text{iid}}{\sim}N(\mu_J,\sigma_J^2),
 \end{equation}
 with the compensator $\bar k = e^{\mu_J + \sigma_J^2/2} - 1$ so that the jump
-part has zero mean contribution to the drift. Conditioning on $N_{t+1}=n$ makes
+part has zero mean contribution to the drift. Here $\mu$ is the window mean of the
+\emph{log}-return, so no $-\tfrac12\sigma^2$ Itô term appears (it is already inside
+the fitted mean). Conditioning on $N_{t+1}=n$ makes
 $r_{t+1}$ Gaussian, so its density is a Poisson mixture of normals:
 \begin{equation}
   f(r) = \sum_{n=0}^{\infty} \frac{e^{-\lambda}\lambda^n}{n!}\;
@@ -765,6 +768,16 @@ over a naive implementation.
 \paragraph{Forecast.} $F_t$ is represented by $2\times10^4$ Monte-Carlo draws of
 $r_{t+1}$; $\VaR$, $\ES$, and the CDF are read off the sample.
 $\sigma_{t+1}^2 = \sigma^2 + \lambda(\mu_J^2 + \sigma_J^2)$ in closed form.
+\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
+jump variance, and the jump variance is added again, so the model variance
+overstates the sample variance (by about $25\%$ in the latest window). The study
+tables were produced this way and are frozen; a corrected diffusion scale would be
+$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
+\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
+jump variance, and the jump variance is added again, so the model variance
+overstates the sample variance (by about $25\%$ in the latest window). The study
+tables were produced this way and are frozen; a corrected diffusion scale would be
+$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
 
 \intuition{Some crypto down-days are discrete events, not big draws from a
 continuous law. The Poisson term models them, on a shorter time scale than

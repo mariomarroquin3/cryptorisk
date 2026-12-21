@@ -8,6 +8,11 @@ by MLE on the window (vectorized mixture likelihood, ported from v1). The
 one-step predictive distribution is an
 :class:`EmpiricalDist` over a large Monte-Carlo sample of next-day returns, so
 VaR/ES/CDF work at any level; ``sigma2`` is the closed-form total variance.
+
+Known limitation (kept so the frozen study tables stay reproducible): ``sigma`` is the
+window s.d., which already includes the jump variance, and the jump variance is then
+added again, so the model variance exceeds the sample variance (~25% in the latest
+window). A corrected diffusion scale is sigma_d^2 = sigma^2 - lam*(mu_j^2 + sig_j^2).
 """
 
 from __future__ import annotations

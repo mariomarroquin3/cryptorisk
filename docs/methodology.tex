@@ -744,7 +744,7 @@ likelihood.}
 \paragraph{Model.} Under $\Prob$,
 \begin{equation}
   r_{t+1} = \Big(\mu - \lambda\bar k\Big)
-          + \sigma\,\varepsilon_{t+1}
+          + \sigma_d\,\varepsilon_{t+1}
           + \sum_{j=1}^{N_{t+1}} J_j,
   \qquad
   N_{t+1}\sim\text{Poisson}(\lambda),\quad J_j\stackrel{\text{iid}}{\sim}N(\mu_J,\sigma_J^2),
@@ -756,28 +756,21 @@ the fitted mean). Conditioning on $N_{t+1}=n$ makes
 $r_{t+1}$ Gaussian, so its density is a Poisson mixture of normals:
 \begin{equation}
   f(r) = \sum_{n=0}^{\infty} \frac{e^{-\lambda}\lambda^n}{n!}\;
-         \varphi\!\big(r;\ \mu - \lambda\bar k + n\mu_J,\ \sigma^2 + n\sigma_J^2\big).
+         \varphi\!\big(r;\ \mu - \lambda\bar k + n\mu_J,\ \sigma_d^2 + n\sigma_J^2\big).
 \end{equation}
 
 \paragraph{Estimation.} Truncate the sum at $n = 10$ and maximise
 $\sum_{s\in W_t}\ln f(r_s)$ over $(\lambda,\mu_J,\sigma_J)$ by L-BFGS-B
-($\mu,\sigma$ set to the window mean and s.d.). The density is evaluated as a
+($\mu$ set to the window mean and $\sigma_d$ tied to the window s.d.\ as below). The density is evaluated as a
 matrix product over $n$, not a Python loop, which is a $\sim10^3\times$ speed-up
 over a naive implementation.
 
 \paragraph{Forecast.} $F_t$ is represented by $2\times10^4$ Monte-Carlo draws of
 $r_{t+1}$; $\VaR$, $\ES$, and the CDF are read off the sample.
-$\sigma_{t+1}^2 = \sigma^2 + \lambda(\mu_J^2 + \sigma_J^2)$ in closed form.
-\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
-jump variance, and the jump variance is added again, so the model variance
-overstates the sample variance (by about $25\%$ in the latest window). The study
-tables were produced this way and are frozen; a corrected diffusion scale would be
-$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
-\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
-jump variance, and the jump variance is added again, so the model variance
-overstates the sample variance (by about $25\%$ in the latest window). The study
-tables were produced this way and are frozen; a corrected diffusion scale would be
-$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
+$\sigma_{t+1}^2 = \sigma_d^2 + \lambda(\mu_J^2 + \sigma_J^2)$ in closed form.
+The diffusion scale is $\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$, with $\sigma$ the window
+s.d. (floored at $5\%$ of $\sigma^2$), so diffusion plus jump variance equals the
+sample variance and the jumps are not counted twice.
 
 \intuition{Some crypto down-days are discrete events, not big draws from a
 continuous law. The Poisson term models them, on a shorter time scale than

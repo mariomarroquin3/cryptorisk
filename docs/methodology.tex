@@ -1134,7 +1134,7 @@ That is a genuine limitation, not a convenience. (An earlier version reused the
 whole predictive distribution for the $20$ days, freezing VaR/ES; the results
 in this document use the corrected schedule.)
 
-\paragraph{Recalibration by adaptive conformal inference.} A model that is systematically off on coverage can be repaired without being refitted: Adaptive Conformal Inference (Gibbs \& Cand\`es, 2021) tracks whether the VaR was breached and moves the tail level at which the predictive distribution is read, $a_{t+1}=a_t+\gamma(\alpha-\mathbf 1\{r_t<\VaR_t\})$, with $\gamma=0.05\alpha$ and $a_t$ clipped to $[\alpha/20,0.2]$. A model breached too often is asked for a deeper quantile, one breached too rarely for a shallower one, and VaR and ES are read at the same adjusted level. The recursion uses only past outcomes, so it introduces no look-ahead, and it gives long-run coverage $\alpha$ whatever the model does. We wrap HS, GARCH-$t$, RF-QR and LSTM-Vol and compare each with its raw self on the same days (Diebold--Mariano on FZ0). Recalibration clears the unconditional coverage rejections (Kupiec $1\to0$ of $16$ cells) and most of the conditional-coverage ones (Christoffersen $3\to1$), but it does not touch the dynamic-quantile rejections ($8\to8$) and it does not improve the joint score: FZ0 is worse in $13$ of $16$ cells, though never significantly. Coverage is bought with a slightly deeper, less sharp VaR; what remains miscalibrated afterwards is \emph{conditional}, which a level shift cannot reach.
+\paragraph{Recalibration by adaptive conformal inference.} A model that is systematically off on coverage can be repaired without being refitted: Adaptive Conformal Inference (Gibbs \& Cand\`es, 2021) tracks whether the VaR was breached and moves the tail level at which the predictive distribution is read, $a_{t+1}=a_t+\gamma(\alpha-\mathbf 1\{r_t<\VaR_t\})$, with $\gamma=0.05\alpha$ and $a_t$ clipped to $[\alpha/20,0.2]$. A model breached too often is asked for a deeper quantile, one breached too rarely for a shallower one, and VaR and ES are read at the same adjusted level. The recursion uses only past outcomes, so it introduces no look-ahead, and, provided $a_t$ does not sit on its clipping bounds, it gives long-run coverage $\alpha$ whatever the model does (the Gibbs--Cand\`es bound assumes an unclipped $a_t$; with the truncation to $[\alpha/20,0.2]$ it is approximate). We wrap HS, GARCH-$t$, RF-QR and LSTM-Vol and compare each with its raw self on the same days (Diebold--Mariano on FZ0). Recalibration clears the unconditional coverage rejections (Kupiec $1\to0$ of $16$ cells) and most of the conditional-coverage ones (Christoffersen $3\to1$), but it does not touch the dynamic-quantile rejections ($8\to8$) and it does not improve the joint score: FZ0 is worse in $13$ of $16$ cells, though never significantly. Coverage is bought with a slightly deeper, less sharp VaR; what remains miscalibrated afterwards is \emph{conditional}, which a level shift cannot reach.
 
 \intuition{Instead of assuming the shape of the variance recursion or the
 tail, hand the raw history to a learner and let it find its own shape. The
@@ -1301,9 +1301,10 @@ $\mathcal G_2(x) = -\ln(-x)$), drop $a(r)$, and simplify. With $v,e<0$,
    + \frac{v_t}{e_t} + \ln(-e_t) - 1 . \;}
 \end{equation}
 The breach term is positive ($1/(\alpha e_t)<0$ and $r_t - v_t<0$ on a breach),
-so a too-shallow VaR with many breaches is penalised. FZ0 is $0$-homogeneous
-(invariant to a common positive rescaling of $(r,v,e)$), which makes average
-losses comparable across assets and volatility regimes. Lower average
+so a too-shallow VaR with many breaches is penalised. Under a common
+positive rescaling $c$ of $(r,v,e)$ the loss shifts by the constant $\ln c$, so
+\emph{differences} between models scored on the same days are scale-invariant
+(the level itself is not, and is not comparable across assets). Lower average
 $L^{\mathrm{FZ0}}$ is unambiguously better.
 
 \paragraph{QLIKE for variance.} For ranking \emph{variance} forecasts against a

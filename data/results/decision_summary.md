@@ -12,10 +12,10 @@ Notional $1,000,000 | liquidity horizon 10d | Basel base multiplier 1.5 | 1-day 
 | BTC | MS-GARCH | 1.50 | -0.2750 | -0.2904 | 412,569 |
 | BTC | CAViaR-X-AS | 1.50 | -0.2808 | -0.2904 | 421,259 |
 | BTC | EWMA | 1.90 | -0.2219 | -0.2904 | 421,629 |
+| BTC | Jump-Diffusion | 1.50 | -0.2851 | -0.2904 | 427,609 |
 | BTC | HARQ | 1.90 | -0.2264 | -0.2904 | 430,112 |
 | BTC | AWHS | 1.50 | -0.2873 | -0.2904 | 430,936 |
 | BTC | FHS | 1.50 | -0.2882 | -0.2904 | 432,358 |
-| BTC | Jump-Diffusion | 1.50 | -0.2928 | -0.2904 | 439,183 |
 | BTC | LSTM-Vol | 1.50 | -0.2932 | -0.2904 | 439,844 |
 | BTC | Realized-SV | 1.50 | -0.2942 | -0.2904 | 441,294 |
 | BTC | Realized-GARCH | 1.50 | -0.2953 | -0.2904 | 442,974 |
@@ -84,12 +84,12 @@ Parameter / sampling uncertainty on the last 500-day window, five archetypes: HS
 | BTC | LSTM-Vol | 953,675 | 0.501 | 2.52 | 0.0030 | 0.0022 | 448,764 |
 | BTC | HS | 985,070 | 0.484 | 1.69 | 0.0030 | 0.0026 | 463,538 |
 | BTC | Realized-SV | 986,543 | 0.376 | 10.32 | 0.0030 | 0.0037 | 464,231 |
-| BTC | Jump-Diffusion | 1,000,905 | 0.593 | 1.75 | 0.0030 | 0.0037 | 470,989 |
 | BTC | FHS | 1,021,097 | 0.405 | 8.89 | 0.0034 | 0.0041 | 480,491 |
 | BTC | AWHS | 1,040,083 | 0.513 | 2.64 | 0.0041 | 0.0052 | 489,425 |
 | BTC | CAViaR-SAV | 1,075,111 | 0.480 | 5.77 | 0.0045 | 0.0049 | 505,907 |
 | BTC | CAViaR-AS | 1,088,694 | 0.468 | 4.59 | 0.0049 | 0.0060 | 512,299 |
 | BTC | CAViaR-X-AS | 1,102,374 | 0.454 | 4.38 | 0.0049 | 0.0052 | 518,736 |
+| BTC | Jump-Diffusion | 1,105,228 | 0.593 | 1.93 | 0.0049 | 0.0056 | 520,079 |
 | BTC | RF-QR | 1,116,003 | 0.447 | 4.38 | 0.0049 | 0.0049 | 525,150 |
 | BTC | MS-GARCH | 1,120,608 | 0.487 | 3.49 | 0.0049 | 0.0037 | 527,316 |
 | BTC | HAR-RV | 1,406,420 | 0.421 | 4.45 | 0.0123 | 0.0079 | 661,809 |
@@ -100,8 +100,8 @@ Parameter / sampling uncertainty on the last 500-day window, five archetypes: HS
 | ETH | GJR-GARCH-t | 711,250 | 0.396 | 5.86 | 0.0022 | 0.0037 | 402,293 |
 | ETH | GARCH-t | 712,339 | 0.394 | 6.26 | 0.0022 | 0.0030 | 402,909 |
 | ETH | HS | 722,694 | 0.588 | 1.64 | 0.0022 | 0.0045 | 408,766 |
-| ETH | Jump-Diffusion | 724,453 | 0.591 | 1.74 | 0.0022 | 0.0052 | 409,761 |
 | ETH | Realized-GARCH | 748,883 | 0.359 | 6.81 | 0.0037 | 0.0030 | 423,579 |
+| ETH | Jump-Diffusion | 751,597 | 0.515 | 1.74 | 0.0037 | 0.0052 | 425,114 |
 | ETH | AWHS | 767,016 | 0.509 | 2.10 | 0.0041 | 0.0056 | 433,835 |
 | ETH | Realized-SV | 769,966 | 0.408 | 6.53 | 0.0041 | 0.0041 | 435,504 |
 | ETH | FHS | 773,430 | 0.422 | 7.02 | 0.0045 | 0.0052 | 437,463 |
@@ -125,9 +125,9 @@ RTPL is the realized outcome mapped through the model's predictive CDF, so Spear
 | BTC | EWMA | 1.000 | 0.001 | green |
 | BTC | HARQ | 1.000 | 0.006 | green |
 | BTC | HAR-RV | 1.000 | 0.006 | green |
-| BTC | Jump-Diffusion | 0.998 | 0.031 | green |
 | BTC | Realized-GARCH | 0.998 | 0.064 | green |
 | BTC | GARCH-X | 0.998 | 0.064 | green |
+| BTC | Jump-Diffusion | 0.995 | 0.065 | green |
 | BTC | LSTM-Vol | 0.999 | 0.068 | green |
 | BTC | Realized-SV | 0.996 | 0.077 | green |
 | BTC | RF-QR | 0.984 | 0.085 | green |

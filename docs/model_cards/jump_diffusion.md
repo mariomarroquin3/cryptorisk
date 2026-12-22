@@ -7,16 +7,16 @@
 
 | asset | a | hit rate | coverage | ES Z2 | ES ok | FZ0 rank | in MCS |
 |:--|--:|--:|:--:|--:|:--:|--:|:--:|
-| BTC | 0.01 | 0.012 | pass | -0.19 | yes | 8/20 | yes |
-| BTC | 0.025 | 0.024 | pass | -0.01 | yes | 10/20 | yes |
-| ETH | 0.01 | 0.013 | FAIL | -0.37 | yes | 15/20 | yes |
-| ETH | 0.025 | 0.024 | FAIL | -0.01 | yes | 18/20 | no |
+| BTC | 0.01 | 0.012 | FAIL | -0.33 | yes | 10/20 | yes |
+| BTC | 0.025 | 0.022 | pass | -0.01 | yes | 15/20 | yes |
+| ETH | 0.01 | 0.009 | FAIL | -0.05 | yes | 14/20 | yes |
+| ETH | 0.025 | 0.021 | FAIL | +0.09 | yes | 18/20 | no |
 
-**Density (Berkowitz):** BTC p=0.000 (reject), ETH p=0.000 (reject)
+**Density (Berkowitz):** BTC p=0.089, ETH p=0.118
 
-**Volatility forecast (QLIKE):** BTC rank 16/17 (MZ b=0.99), ETH rank 16/17 (MZ b=0.87)
+**Volatility forecast (QLIKE):** BTC rank 13/17 (MZ b=1.23), ETH rank 14/17 (MZ b=1.08)
 
-**Decision layer:** BTC capital $439,183 (m_c 1.50), N* $1,000,905; ETH capital $600,026 (m_c 1.50), N* $724,453
+**Decision layer:** BTC capital $427,609 (m_c 1.50), N* $1,105,228; ETH capital $610,025 (m_c 1.50), N* $751,597
 
 ## Known limitations
 

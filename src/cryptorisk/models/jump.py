@@ -39,7 +39,7 @@ class JumpParams:
         return float(np.exp(self.mu_j + 0.5 * self.sig_j**2) - 1.0)
 
 
-def diffusion_sigma(sample_sd: float, jp: "JumpParams") -> float:
+def diffusion_sigma(sample_sd: float, jp: JumpParams) -> float:
     """Diffusion s.d. such that diffusion + jump variance equals the sample variance.
 
     ``sigma_d^2 = s^2 - lam*(mu_j^2 + sig_j^2)``, floored at ``_MIN_DIFF_SHARE * s^2``

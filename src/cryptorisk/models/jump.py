@@ -9,10 +9,9 @@ one-step predictive distribution is an
 :class:`EmpiricalDist` over a large Monte-Carlo sample of next-day returns, so
 VaR/ES/CDF work at any level; ``sigma2`` is the closed-form total variance.
 
-Known limitation (kept so the frozen study tables stay reproducible): ``sigma`` is the
-window s.d., which already includes the jump variance, and the jump variance is then
-added again, so the model variance exceeds the sample variance (~25% in the latest
-window). A corrected diffusion scale is sigma_d^2 = sigma^2 - lam*(mu_j^2 + sig_j^2).
+``sigma`` in the mixture is the *diffusion* s.d.: the window variance minus the jump
+variance, sigma_d^2 = s^2 - lam*(mu_j^2 + sig_j^2), so the model variance equals the
+sample variance instead of counting the jumps twice (see :func:`diffusion_sigma`).
 """
 
 from __future__ import annotations
@@ -27,6 +26,7 @@ from cryptorisk.models.base import Context, EmpiricalDist, PredictiveDist
 
 _N_MAX = 10
 _N_SIM = 20_000
+_MIN_DIFF_SHARE = 0.05  # diffusion keeps at least this share of the window variance
 
 
 @dataclass(frozen=True)
@@ -37,6 +37,15 @@ class JumpParams:
 
     def k_bar(self) -> float:
         return float(np.exp(self.mu_j + 0.5 * self.sig_j**2) - 1.0)
+
+
+def diffusion_sigma(sample_sd: float, jp: JumpParams) -> float:
+    """Diffusion s.d. such that diffusion + jump variance equals the sample variance.
+
+    ``sigma_d^2 = s^2 - lam*(mu_j^2 + sig_j^2)``, floored at ``_MIN_DIFF_SHARE * s^2``
+    so the diffusion never vanishes."""
+    jump_var = jp.lam * (jp.mu_j**2 + jp.sig_j**2)
+    return float(np.sqrt(max(sample_sd**2 - jump_var, _MIN_DIFF_SHARE * sample_sd**2)))
 
 
 def estimate_jump_params(returns: np.ndarray, init: JumpParams | None = None) -> JumpParams:
@@ -52,7 +61,10 @@ def estimate_jump_params(returns: np.ndarray, init: JumpParams | None = None) ->
         p_n = poisson.pmf(n_grid, lam)
         k_bar = np.exp(mu_j + 0.5 * sig_j**2) - 1.0
         mu_n = mu_base - lam * k_bar + n_grid * mu_j
-        sig_n = np.sqrt(sig_base**2 + n_grid * sig_j**2)
+        diff_var = sig_base**2 - lam * (mu_j**2 + sig_j**2)
+        if diff_var < _MIN_DIFF_SHARE * sig_base**2:
+            return 1e10
+        sig_n = np.sqrt(diff_var + n_grid * sig_j**2)
         dens = norm.pdf(r[:, None], mu_n[None, :], sig_n[None, :]) @ p_n
         return -float(np.sum(np.log(np.maximum(dens, 1e-300))))
 
@@ -78,7 +90,8 @@ class JumpDiffusion:
         r = ctx.returns
         jp = estimate_jump_params(r)
         rng = np.random.default_rng(self.seed)
-        mu, sigma = float(r.mean()), float(r.std())
+        mu = float(r.mean())
+        sigma = diffusion_sigma(float(r.std()), jp)
         k_bar = jp.k_bar()
 
         eps = rng.standard_normal(_N_SIM)

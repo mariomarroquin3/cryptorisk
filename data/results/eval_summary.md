@@ -8,28 +8,28 @@ Headline: FZ0 ranking and 90% Model Confidence Set.
 
 | rank | model | mean FZ0 | in MCS | MCS p | DM vs best p |
 |---:|:--|---:|:--:|---:|---:|
-| 1 | Realized-SV **(best)** | -2.23167 | yes | 0.213 | - |
-| 2 | Realized-GARCH | -2.18977 | yes | 0.213 | 0.214 |
-| 3 | CAViaR-SAV | -2.18179 | yes | 0.213 | 0.359 |
-| 4 | FHS | -2.15997 | yes | 0.213 | 0.209 |
-| 5 | CAViaR-X-AS | -2.15412 | yes | 0.213 | 0.318 |
-| 6 | HAR-RV | -2.13569 | yes | 0.213 | 0.357 |
-| 7 | LSTM-Vol | -2.13251 | yes | 0.213 | 0.020 |
-| 8 | Jump-Diffusion | -2.12793 | yes | 0.213 | 0.076 |
-| 9 | HS | -2.11587 | yes | 0.213 | 0.040 |
-| 10 | RF-QR | -2.11394 | yes | 0.213 | 0.171 |
-| 11 | GJR-GARCH-t | -2.11282 | yes | 0.213 | 0.002 |
-| 12 | GARCH-t | -2.10870 | yes | 0.213 | 0.003 |
-| 13 | CAViaR-AS | -2.10156 | yes | 0.213 | 0.144 |
-| 14 | MS-GARCH | -2.09786 | yes | 0.213 | 0.137 |
-| 15 | AWHS | -2.09471 | yes | 0.213 | 0.059 |
-| 16 | GARCH-EVT | -2.09223 | yes | 0.213 | 0.003 |
-| 17 | GARCH-X | -2.09015 | yes | 0.213 | 0.000 |
-| 18 | EWMA | -1.83486 | yes | 0.213 | 0.017 |
-| 19 | EGARCH-t | -1.81319 | yes | 0.213 | 0.117 |
-| 20 | HARQ | -1.77821 | yes | 0.213 | 0.009 |
+| 1 | Realized-SV **(best)** | -2.23167 | yes | 0.220 | - |
+| 2 | Realized-GARCH | -2.18977 | yes | 0.220 | 0.214 |
+| 3 | CAViaR-SAV | -2.18179 | yes | 0.220 | 0.359 |
+| 4 | FHS | -2.15997 | yes | 0.220 | 0.209 |
+| 5 | CAViaR-X-AS | -2.15412 | yes | 0.220 | 0.318 |
+| 6 | HAR-RV | -2.13569 | yes | 0.220 | 0.357 |
+| 7 | LSTM-Vol | -2.13251 | yes | 0.220 | 0.020 |
+| 8 | HS | -2.11587 | yes | 0.220 | 0.040 |
+| 9 | RF-QR | -2.11394 | yes | 0.220 | 0.171 |
+| 10 | Jump-Diffusion | -2.11283 | yes | 0.220 | 0.096 |
+| 11 | GJR-GARCH-t | -2.11282 | yes | 0.220 | 0.002 |
+| 12 | GARCH-t | -2.10870 | yes | 0.220 | 0.003 |
+| 13 | CAViaR-AS | -2.10156 | yes | 0.220 | 0.144 |
+| 14 | MS-GARCH | -2.09786 | yes | 0.220 | 0.137 |
+| 15 | AWHS | -2.09471 | yes | 0.220 | 0.059 |
+| 16 | GARCH-EVT | -2.09223 | yes | 0.220 | 0.003 |
+| 17 | GARCH-X | -2.09015 | yes | 0.220 | 0.000 |
+| 18 | EWMA | -1.83486 | yes | 0.220 | 0.017 |
+| 19 | EGARCH-t | -1.81319 | yes | 0.220 | 0.117 |
+| 20 | HARQ | -1.77821 | yes | 0.220 | 0.009 |
 
-Pass every coverage test (Kupiec/Christoffersen/DQ): Realized-GARCH, CAViaR-SAV, FHS, CAViaR-X-AS, LSTM-Vol, Jump-Diffusion, HS, RF-QR, CAViaR-AS, MS-GARCH, AWHS, GARCH-X, EGARCH-t.
+Pass every coverage test (Kupiec/Christoffersen/DQ): Realized-GARCH, CAViaR-SAV, FHS, CAViaR-X-AS, LSTM-Vol, HS, RF-QR, CAViaR-AS, MS-GARCH, AWHS, GARCH-X, EGARCH-t.
 
 ## BTC | window 500 | alpha 0.025  (VaR 97.5%)
 
@@ -37,28 +37,28 @@ Headline: FZ0 ranking and 90% Model Confidence Set.
 
 | rank | model | mean FZ0 | in MCS | MCS p | DM vs best p |
 |---:|:--|---:|:--:|---:|---:|
-| 1 | Realized-SV **(best)** | -2.47190 | yes | 0.818 | - |
-| 2 | Realized-GARCH | -2.46413 | yes | 0.818 | 0.698 |
-| 3 | HAR-RV | -2.45851 | yes | 0.818 | 0.728 |
-| 4 | GJR-GARCH-t | -2.41801 | yes | 0.818 | 0.032 |
-| 5 | FHS | -2.41720 | yes | 0.818 | 0.054 |
-| 6 | MS-GARCH | -2.40975 | yes | 0.818 | 0.132 |
-| 7 | GARCH-t | -2.40425 | yes | 0.818 | 0.010 |
-| 8 | RF-QR | -2.40130 | yes | 0.818 | 0.089 |
-| 9 | HS | -2.39844 | yes | 0.818 | 0.017 |
-| 10 | Jump-Diffusion | -2.39742 | yes | 0.818 | 0.018 |
-| 11 | CAViaR-AS | -2.39574 | yes | 0.818 | 0.019 |
-| 12 | CAViaR-X-AS | -2.39480 | yes | 0.818 | 0.118 |
-| 13 | LSTM-Vol | -2.39464 | yes | 0.818 | 0.019 |
-| 14 | AWHS | -2.39296 | yes | 0.818 | 0.037 |
-| 15 | GARCH-EVT | -2.39070 | yes | 0.818 | 0.003 |
-| 16 | GARCH-X | -2.37193 | yes | 0.818 | 0.000 |
-| 17 | CAViaR-SAV | -2.35235 | yes | 0.818 | 0.046 |
-| 18 | EWMA | -2.33225 | yes | 0.818 | 0.033 |
-| 19 | HARQ | -2.29355 | yes | 0.818 | 0.027 |
-| 20 | EGARCH-t | -2.25960 | yes | 0.818 | 0.125 |
+| 1 | Realized-SV **(best)** | -2.47190 | yes | 0.831 | - |
+| 2 | Realized-GARCH | -2.46413 | yes | 0.831 | 0.698 |
+| 3 | HAR-RV | -2.45851 | yes | 0.831 | 0.728 |
+| 4 | GJR-GARCH-t | -2.41801 | yes | 0.831 | 0.032 |
+| 5 | FHS | -2.41720 | yes | 0.831 | 0.054 |
+| 6 | MS-GARCH | -2.40975 | yes | 0.831 | 0.132 |
+| 7 | GARCH-t | -2.40425 | yes | 0.831 | 0.010 |
+| 8 | RF-QR | -2.40130 | yes | 0.831 | 0.089 |
+| 9 | HS | -2.39844 | yes | 0.831 | 0.017 |
+| 10 | CAViaR-AS | -2.39574 | yes | 0.831 | 0.019 |
+| 11 | CAViaR-X-AS | -2.39480 | yes | 0.831 | 0.118 |
+| 12 | LSTM-Vol | -2.39464 | yes | 0.831 | 0.019 |
+| 13 | AWHS | -2.39296 | yes | 0.831 | 0.037 |
+| 14 | GARCH-EVT | -2.39070 | yes | 0.831 | 0.003 |
+| 15 | Jump-Diffusion | -2.38751 | yes | 0.831 | 0.018 |
+| 16 | GARCH-X | -2.37193 | yes | 0.831 | 0.000 |
+| 17 | CAViaR-SAV | -2.35235 | yes | 0.831 | 0.046 |
+| 18 | EWMA | -2.33225 | yes | 0.831 | 0.033 |
+| 19 | HARQ | -2.29355 | yes | 0.831 | 0.027 |
+| 20 | EGARCH-t | -2.25960 | yes | 0.831 | 0.125 |
 
-Pass every coverage test (Kupiec/Christoffersen/DQ): Realized-SV, Realized-GARCH, HAR-RV, GJR-GARCH-t, FHS, MS-GARCH, GARCH-t, RF-QR, HS, Jump-Diffusion, CAViaR-AS, CAViaR-X-AS, AWHS, GARCH-EVT, CAViaR-SAV, EWMA, EGARCH-t.
+Pass every coverage test (Kupiec/Christoffersen/DQ): Realized-SV, Realized-GARCH, HAR-RV, GJR-GARCH-t, FHS, MS-GARCH, GARCH-t, RF-QR, HS, CAViaR-AS, CAViaR-X-AS, AWHS, GARCH-EVT, Jump-Diffusion, CAViaR-SAV, EWMA, EGARCH-t.
 
 ## ETH | window 500 | alpha 0.01  (VaR 99%)
 
@@ -66,26 +66,26 @@ Headline: FZ0 ranking and 90% Model Confidence Set.
 
 | rank | model | mean FZ0 | in MCS | MCS p | DM vs best p |
 |---:|:--|---:|:--:|---:|---:|
-| 1 | Realized-GARCH **(best)** | -1.91980 | yes | 0.217 | - |
-| 2 | GARCH-t | -1.90201 | yes | 0.217 | 0.625 |
-| 3 | GJR-GARCH-t | -1.89242 | yes | 0.217 | 0.478 |
-| 4 | Realized-SV | -1.88703 | yes | 0.217 | 0.461 |
-| 5 | CAViaR-X-AS | -1.88548 | yes | 0.217 | 0.403 |
-| 6 | GARCH-X | -1.88508 | yes | 0.217 | 0.344 |
-| 7 | GARCH-EVT | -1.88503 | yes | 0.217 | 0.245 |
-| 8 | CAViaR-AS | -1.88381 | yes | 0.217 | 0.404 |
-| 9 | HAR-RV | -1.87528 | yes | 0.217 | 0.449 |
-| 10 | EGARCH-t | -1.87511 | yes | 0.217 | 0.276 |
-| 11 | MS-GARCH | -1.86898 | yes | 0.217 | 0.301 |
-| 12 | FHS | -1.85689 | yes | 0.217 | 0.065 |
-| 13 | LSTM-Vol | -1.83863 | yes | 0.217 | 0.143 |
-| 14 | RF-QR | -1.78309 | yes | 0.217 | 0.031 |
-| 15 | Jump-Diffusion | -1.77322 | yes | 0.217 | 0.008 |
-| 16 | AWHS | -1.77301 | yes | 0.217 | 0.018 |
-| 17 | HS | -1.76337 | yes | 0.217 | 0.002 |
-| 18 | HARQ | -1.74803 | yes | 0.217 | 0.030 |
-| 19 | CAViaR-SAV | -1.74693 | yes | 0.217 | 0.008 |
-| 20 | EWMA | -1.63083 | yes | 0.217 | 0.008 |
+| 1 | Realized-GARCH **(best)** | -1.91980 | yes | 0.220 | - |
+| 2 | GARCH-t | -1.90201 | yes | 0.220 | 0.625 |
+| 3 | GJR-GARCH-t | -1.89242 | yes | 0.220 | 0.478 |
+| 4 | Realized-SV | -1.88703 | yes | 0.220 | 0.461 |
+| 5 | CAViaR-X-AS | -1.88548 | yes | 0.220 | 0.403 |
+| 6 | GARCH-X | -1.88508 | yes | 0.220 | 0.344 |
+| 7 | GARCH-EVT | -1.88503 | yes | 0.220 | 0.245 |
+| 8 | CAViaR-AS | -1.88381 | yes | 0.220 | 0.404 |
+| 9 | HAR-RV | -1.87528 | yes | 0.220 | 0.449 |
+| 10 | EGARCH-t | -1.87511 | yes | 0.220 | 0.276 |
+| 11 | MS-GARCH | -1.86898 | yes | 0.220 | 0.301 |
+| 12 | FHS | -1.85689 | yes | 0.220 | 0.065 |
+| 13 | LSTM-Vol | -1.83863 | yes | 0.220 | 0.143 |
+| 14 | Jump-Diffusion | -1.78669 | yes | 0.220 | 0.010 |
+| 15 | RF-QR | -1.78309 | yes | 0.220 | 0.031 |
+| 16 | AWHS | -1.77301 | yes | 0.220 | 0.018 |
+| 17 | HS | -1.76337 | yes | 0.220 | 0.002 |
+| 18 | HARQ | -1.74803 | yes | 0.220 | 0.030 |
+| 19 | CAViaR-SAV | -1.74693 | yes | 0.220 | 0.008 |
+| 20 | EWMA | -1.63083 | yes | 0.220 | 0.008 |
 
 Pass every coverage test (Kupiec/Christoffersen/DQ): Realized-GARCH, GARCH-t, GJR-GARCH-t, Realized-SV, CAViaR-X-AS, GARCH-X, GARCH-EVT, EGARCH-t, RF-QR.
 
@@ -111,8 +111,8 @@ Headline: FZ0 ranking and 90% Model Confidence Set.
 | 14 | RF-QR | -2.11194 | yes | 0.353 | 0.037 |
 | 15 | LSTM-Vol | -2.09774 | yes | 0.353 | 0.027 |
 | 16 | AWHS | -2.08423 | yes | 0.353 | 0.003 |
-| 17 | HS | -2.06836 | no | 0.066 | 0.001 |
-| 18 | Jump-Diffusion | -2.06714 | no | 0.072 | 0.001 |
+| 17 | HS | -2.06836 | no | 0.069 | 0.001 |
+| 18 | Jump-Diffusion | -2.06195 | no | 0.082 | 0.001 |
 | 19 | EWMA | -2.06169 | yes | 0.353 | 0.002 |
 | 20 | CAViaR-SAV | -2.05893 | yes | 0.353 | 0.002 |
 

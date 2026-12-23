@@ -744,7 +744,7 @@ likelihood.}
 \paragraph{Model.} Under $\Prob$,
 \begin{equation}
   r_{t+1} = \Big(\mu - \lambda\bar k\Big)
-          + \sigma\,\varepsilon_{t+1}
+          + \sigma_d\,\varepsilon_{t+1}
           + \sum_{j=1}^{N_{t+1}} J_j,
   \qquad
   N_{t+1}\sim\text{Poisson}(\lambda),\quad J_j\stackrel{\text{iid}}{\sim}N(\mu_J,\sigma_J^2),
@@ -756,28 +756,21 @@ the fitted mean). Conditioning on $N_{t+1}=n$ makes
 $r_{t+1}$ Gaussian, so its density is a Poisson mixture of normals:
 \begin{equation}
   f(r) = \sum_{n=0}^{\infty} \frac{e^{-\lambda}\lambda^n}{n!}\;
-         \varphi\!\big(r;\ \mu - \lambda\bar k + n\mu_J,\ \sigma^2 + n\sigma_J^2\big).
+         \varphi\!\big(r;\ \mu - \lambda\bar k + n\mu_J,\ \sigma_d^2 + n\sigma_J^2\big).
 \end{equation}
 
 \paragraph{Estimation.} Truncate the sum at $n = 10$ and maximise
 $\sum_{s\in W_t}\ln f(r_s)$ over $(\lambda,\mu_J,\sigma_J)$ by L-BFGS-B
-($\mu,\sigma$ set to the window mean and s.d.). The density is evaluated as a
+($\mu$ set to the window mean and $\sigma_d$ tied to the window s.d.\ as below). The density is evaluated as a
 matrix product over $n$, not a Python loop, which is a $\sim10^3\times$ speed-up
 over a naive implementation.
 
 \paragraph{Forecast.} $F_t$ is represented by $2\times10^4$ Monte-Carlo draws of
 $r_{t+1}$; $\VaR$, $\ES$, and the CDF are read off the sample.
-$\sigma_{t+1}^2 = \sigma^2 + \lambda(\mu_J^2 + \sigma_J^2)$ in closed form.
-\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
-jump variance, and the jump variance is added again, so the model variance
-overstates the sample variance (by about $25\%$ in the latest window). The study
-tables were produced this way and are frozen; a corrected diffusion scale would be
-$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
-\emph{Known limitation:} $\sigma$ is the window s.d., which already contains the
-jump variance, and the jump variance is added again, so the model variance
-overstates the sample variance (by about $25\%$ in the latest window). The study
-tables were produced this way and are frozen; a corrected diffusion scale would be
-$\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$.
+$\sigma_{t+1}^2 = \sigma_d^2 + \lambda(\mu_J^2 + \sigma_J^2)$ in closed form.
+The diffusion scale is $\sigma_d^2=\sigma^2-\lambda(\mu_J^2+\sigma_J^2)$, with $\sigma$ the window
+s.d. (floored at $5\%$ of $\sigma^2$), so diffusion plus jump variance equals the
+sample variance and the jumps are not counted twice.
 
 \intuition{Some crypto down-days are discrete events, not big draws from a
 continuous law. The Poisson term models them, on a shorter time scale than
@@ -1141,7 +1134,7 @@ That is a genuine limitation, not a convenience. (An earlier version reused the
 whole predictive distribution for the $20$ days, freezing VaR/ES; the results
 in this document use the corrected schedule.)
 
-\paragraph{Recalibration by adaptive conformal inference.} A model that is systematically off on coverage can be repaired without being refitted: Adaptive Conformal Inference (Gibbs \& Cand\`es, 2021) tracks whether the VaR was breached and moves the tail level at which the predictive distribution is read, $a_{t+1}=a_t+\gamma(\alpha-\mathbf 1\{r_t<\VaR_t\})$, with $\gamma=0.05\alpha$ and $a_t$ clipped to $[\alpha/20,0.2]$. A model breached too often is asked for a deeper quantile, one breached too rarely for a shallower one, and VaR and ES are read at the same adjusted level. The recursion uses only past outcomes, so it introduces no look-ahead, and it gives long-run coverage $\alpha$ whatever the model does. We wrap HS, GARCH-$t$, RF-QR and LSTM-Vol and compare each with its raw self on the same days (Diebold--Mariano on FZ0). Recalibration clears the unconditional coverage rejections (Kupiec $1\to0$ of $16$ cells) and most of the conditional-coverage ones (Christoffersen $3\to1$), but it does not touch the dynamic-quantile rejections ($8\to8$) and it does not improve the joint score: FZ0 is worse in $13$ of $16$ cells, though never significantly. Coverage is bought with a slightly deeper, less sharp VaR; what remains miscalibrated afterwards is \emph{conditional}, which a level shift cannot reach.
+\paragraph{Recalibration by adaptive conformal inference.} A model that is systematically off on coverage can be repaired without being refitted: Adaptive Conformal Inference (Gibbs \& Cand\`es, 2021) tracks whether the VaR was breached and moves the tail level at which the predictive distribution is read, $a_{t+1}=a_t+\gamma(\alpha-\mathbf 1\{r_t<\VaR_t\})$, with $\gamma=0.05\alpha$ and $a_t$ clipped to $[\alpha/20,0.2]$. A model breached too often is asked for a deeper quantile, one breached too rarely for a shallower one, and VaR and ES are read at the same adjusted level. The recursion uses only past outcomes, so it introduces no look-ahead, and, provided $a_t$ does not sit on its clipping bounds, it gives long-run coverage $\alpha$ whatever the model does (the Gibbs--Cand\`es bound assumes an unclipped $a_t$; with the truncation to $[\alpha/20,0.2]$ it is approximate). We wrap HS, GARCH-$t$, RF-QR and LSTM-Vol and compare each with its raw self on the same days (Diebold--Mariano on FZ0). Recalibration clears the unconditional coverage rejections (Kupiec $1\to0$ of $16$ cells) and most of the conditional-coverage ones (Christoffersen $3\to1$), but it does not touch the dynamic-quantile rejections ($8\to8$) and it does not improve the joint score: FZ0 is worse in $13$ of $16$ cells, though never significantly. Coverage is bought with a slightly deeper, less sharp VaR; what remains miscalibrated afterwards is \emph{conditional}, which a level shift cannot reach.
 
 \intuition{Instead of assuming the shape of the variance recursion or the
 tail, hand the raw history to a learner and let it find its own shape. The
@@ -1308,9 +1301,10 @@ $\mathcal G_2(x) = -\ln(-x)$), drop $a(r)$, and simplify. With $v,e<0$,
    + \frac{v_t}{e_t} + \ln(-e_t) - 1 . \;}
 \end{equation}
 The breach term is positive ($1/(\alpha e_t)<0$ and $r_t - v_t<0$ on a breach),
-so a too-shallow VaR with many breaches is penalised. FZ0 is $0$-homogeneous
-(invariant to a common positive rescaling of $(r,v,e)$), which makes average
-losses comparable across assets and volatility regimes. Lower average
+so a too-shallow VaR with many breaches is penalised. Under a common
+positive rescaling $c$ of $(r,v,e)$ the loss shifts by the constant $\ln c$, so
+\emph{differences} between models scored on the same days are scale-invariant
+(the level itself is not, and is not comparable across assets). Lower average
 $L^{\mathrm{FZ0}}$ is unambiguously better.
 
 \paragraph{QLIKE for variance.} For ranking \emph{variance} forecasts against a

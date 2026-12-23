@@ -44,7 +44,7 @@ import pandas as pd
 from cryptorisk.config import repo_root
 from cryptorisk.models._gpd import GpdTailDist
 from cryptorisk.models.base import EmpiricalDist, PredictiveDist
-from cryptorisk.models.jump import estimate_jump_params
+from cryptorisk.models.jump import diffusion_sigma, estimate_jump_params
 
 try:
     from arch import arch_model
@@ -66,7 +66,7 @@ def jump_diffusion_cone(
     r = np.asarray(returns, float)
     r = r[np.isfinite(r)]
     jp = estimate_jump_params(r)
-    mu, sigma = float(r.mean()), float(r.std())
+    mu, sigma = float(r.mean()), diffusion_sigma(float(r.std()), jp)
     k_bar = jp.k_bar()
     rng = np.random.default_rng(seed)
     out: dict[int, EmpiricalDist] = {}

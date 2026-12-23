@@ -7,9 +7,9 @@
 
 | asset | a | hit rate | coverage | ES Z2 | ES ok | FZ0 rank | in MCS |
 |:--|--:|--:|:--:|--:|:--:|--:|:--:|
-| BTC | 0.01 | 0.010 | pass | -0.17 | yes | 10/20 | yes |
+| BTC | 0.01 | 0.010 | pass | -0.17 | yes | 9/20 | yes |
 | BTC | 0.025 | 0.026 | pass | -0.12 | yes | 8/20 | yes |
-| ETH | 0.01 | 0.013 | pass | -0.44 | yes | 14/20 | yes |
+| ETH | 0.01 | 0.013 | pass | -0.44 | yes | 15/20 | yes |
 | ETH | 0.025 | 0.028 | FAIL | -0.18 | yes | 14/20 | yes |
 
 **Density (Berkowitz):** BTC p=0.039 (reject), ETH p=0.001 (reject)

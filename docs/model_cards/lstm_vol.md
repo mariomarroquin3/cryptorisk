@@ -8,7 +8,7 @@
 | asset | a | hit rate | coverage | ES Z2 | ES ok | FZ0 rank | in MCS |
 |:--|--:|--:|:--:|--:|:--:|--:|:--:|
 | BTC | 0.01 | 0.013 | pass | -0.19 | yes | 7/20 | yes |
-| BTC | 0.025 | 0.030 | FAIL | -0.14 | yes | 13/20 | yes |
+| BTC | 0.025 | 0.030 | FAIL | -0.14 | yes | 12/20 | yes |
 | ETH | 0.01 | 0.015 | FAIL | -0.37 | yes | 13/20 | yes |
 | ETH | 0.025 | 0.031 | FAIL | -0.25 | no | 15/20 | yes |
 

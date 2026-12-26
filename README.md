@@ -266,3 +266,17 @@ commit; Render redeploys on the push. The frozen study files are not touched.
   versioned — the frozen study tables plus the live files the daily job
   updates; the dashboard/API/web all read it, and deploying the API depends on
   it being current (see Deploy above).
+
+### Data sources and terms of use
+
+This is a research project; it is **non-commercial**. The data it builds on has non-commercial licences:
+
+- **Binance Vision** (`data.binance.vision`, 5-minute klines): CC BY-NC-SA 4.0 under the
+  [Binance Vision Dataset Terms](https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md).
+  Commercial use, redistribution of the data or derivative feeds, and selling signals or analytics are not permitted.
+  Attribution: market data courtesy of Binance Vision.
+- **Coin Metrics Community data** (daily reference rate): CC BY-NC 4.0 (see the
+  [coinmetrics/data](https://github.com/coinmetrics/data) repository).
+
+The code is MIT-licensed; the data and derived tables are not. Commercial use of the API or its outputs would need
+separate licences from the data providers.

@@ -67,7 +67,10 @@ app = FastAPI(
         "Read-only REST API over the BTCRisk study: VaR/ES per model, "
         "FZ0/MCS ranking, coverage & ES tests, the 4-asset portfolio, FRTB "
         "capital, position limits, the perp hedge, MS-GARCH regimes, plus a "
-        "live spot price and an on-demand model re-fit."
+        "live spot price and an on-demand model re-fit. Research use only: built on "
+        "market data courtesy of Binance Vision (CC BY-NC-SA 4.0) and Coin Metrics "
+        "Community data (CC BY-NC 4.0); not for commercial use or redistribution, "
+        "and not investment advice."
     ),
     version="1.0.0",
 )

@@ -1,0 +1,115 @@
+{
+ "GET /": [],
+ "GET /backtests": [
+  "alpha",
+  "asset",
+  "limit",
+  "live",
+  "model"
+ ],
+ "GET /capital": [
+  "asset"
+ ],
+ "GET /config": [],
+ "GET /conformal/level-path": [
+  "alpha",
+  "asset"
+ ],
+ "GET /conformal/summary": [
+  "alpha",
+  "asset"
+ ],
+ "GET /coverage": [
+  "alpha",
+  "asset"
+ ],
+ "GET /decision/basel-headroom": [
+  "asset"
+ ],
+ "GET /decision/breach-distance/{asset}": [
+  "alpha",
+  "asset",
+  "model"
+ ],
+ "GET /es-tests": [
+  "alpha",
+  "asset"
+ ],
+ "GET /estimation-risk": [
+  "asset"
+ ],
+ "GET /explain/lstm": [
+  "asset"
+ ],
+ "GET /explain/lstm/local": [
+  "alpha",
+  "asset"
+ ],
+ "GET /explain/rf": [
+  "asset"
+ ],
+ "GET /explain/rf/pdp": [
+  "alpha",
+  "asset",
+  "feature"
+ ],
+ "GET /explain/var-change/{asset}": [
+  "alpha",
+  "asset",
+  "model"
+ ],
+ "GET /forecast/{asset}": [
+  "alpha",
+  "asset",
+  "model"
+ ],
+ "GET /gw-cpa": [
+  "alpha",
+  "asset"
+ ],
+ "GET /health": [],
+ "GET /hedge": [
+  "asset"
+ ],
+ "GET /limits": [
+  "asset"
+ ],
+ "GET /live/track-record": [
+  "alpha",
+  "asset"
+ ],
+ "GET /models": [],
+ "GET /models/comparison": [
+  "alpha",
+  "asset"
+ ],
+ "GET /models/info": [],
+ "GET /models/latest": [
+  "alpha",
+  "asset"
+ ],
+ "GET /portfolio/composition": [],
+ "GET /portfolio/eval": [
+  "alpha"
+ ],
+ "GET /portfolio/narrative": [
+  "alpha"
+ ],
+ "GET /price/{asset}": [
+  "asset"
+ ],
+ "GET /prices/{asset}": [
+  "asset",
+  "limit"
+ ],
+ "GET /regimes/{asset}": [
+  "asset",
+  "limit"
+ ],
+ "GET /whatif/{asset}": [
+  "alpha",
+  "asset",
+  "model",
+  "shock"
+ ]
+}

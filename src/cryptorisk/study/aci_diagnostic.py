@@ -22,7 +22,6 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from cryptorisk.backtest.scoring import fz0_loss
 from cryptorisk.config import repo_root
 
 SUFFIX = "+ACI"
